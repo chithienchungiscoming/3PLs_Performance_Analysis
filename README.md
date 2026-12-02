@@ -6,6 +6,10 @@ An Excel portfolio project comparing five third-party logistics providers across
 **Tools:** Microsoft Excel, lookup and conditional aggregation formulas, native charts  
 **Context:** Educational project developed from the FSCA course exercise; not a commercial consulting engagement.
 
+**[Open the interactive dashboard](https://chithienchungiscoming.github.io/3PLs_Performance_Analysis/)**
+
+Explore the analysis interactively by filtering routes and carriers, comparing performance metrics, and exporting the selected results as CSV.
+
 [Download the Excel workbook](3pl_performance_analysis.xlsx)
 
 ## Business questions
