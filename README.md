@@ -19,14 +19,6 @@ The presentation includes route and metric selectors, carrier assessments, CSV e
 - Which directional lanes support a targeted allocation trial?
 - What data-quality and sample-coverage limitations affect the conclusions?
 
-## Workbook previews
-
-The images below are exported from the revised Excel workbook.
-
-![Performance overview and delivery on-time chart](images/overview.png)
-
-![Pickup, delivery and return SLA rates with eligible counts](images/service-performance.png)
-
 ## Findings and implications
 
 1. **Estimated fees reflect weight mix under a shared tariff.** The fee calculation depends on route and weight band. Within a route, applying the same weight distribution produces the same estimated fee for every carrier. Carrier-specific quotes, surcharges and return costs are required for a procurement comparison.
@@ -107,7 +99,7 @@ The calculation checks cover 95,999 shipment records, weight-band boundaries, mi
 2. Start with Overview, then inspect the PivotTables and supporting calculations.
 3. Add or edit records inside `ShipmentTable`. Confirm that calculated columns fill down.
 4. Use **Calculate Now**, then **Refresh All** to update the PivotTables and linked charts.
-5. Regenerate the HTML snapshot, preview images and README findings when results change.
+5. Regenerate the HTML snapshot and README findings when results change.
 
 The HTML contains aggregate data embedded at export time. It has no live connection to the workbook.
 
@@ -131,10 +123,7 @@ The HTML contains aggregate data embedded at export time. It has no live connect
 ├── index.html
 ├── .nojekyll
 ├── 3pl_performance_analysis.xlsx
-├── DEPLOY_GITHUB_PAGES_VI.md
-└── images/
-    ├── overview.png
-    └── service-performance.png
+└── DEPLOY_GITHUB_PAGES_VI.md
 ```
 
 The deployment guide retains its existing filename for compatibility. Its content is in English.
@@ -144,3 +133,4 @@ The deployment guide retains its existing filename for compatibility. Its conten
 Shipment inputs and reference tables originate from the FSCA E13 exercise. `e13_answer.xlsx` was used to validate the calculations, and `e13_presentation.html` informed the analytical questions and presentation approach. The portfolio includes recalculated metrics, explicit exception handling and additional composition checks.
 
 Course data and materials remain subject to their provider's terms. This repository does not assert a redistribution license over third-party course materials.
+
