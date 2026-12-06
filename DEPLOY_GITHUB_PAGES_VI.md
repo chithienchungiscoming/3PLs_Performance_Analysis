@@ -1,28 +1,44 @@
-# Update the GitHub portfolio
+# Deploy and Update the Portfolio
 
-This guide is in English. The existing filename is retained so the update replaces the previous guide.
+This guide explains how to publish and update the Excel workbook and interactive presentation using GitHub Desktop and GitHub Pages.
 
-1. Extract the update ZIP.
-2. Open your local `3PLs_Performance_Analysis` repository folder using GitHub Desktop's **Show in Explorer**.
-3. Copy the contents of `github_update_english` directly into the repository folder. Replace files with matching names. `index.html` and `README.md` must be at the repository root.
-4. The old images `carrier-comparison.png`, `late-delivery-by-route.png` and `pickup-performance.png` can be removed from the local `images` folder. The revised README uses `overview.png` and `service-performance.png`.
-5. In GitHub Desktop, review the changes and commit with `Update Excel analysis and English interactive presentation`.
-6. Click **Push origin**.
-7. Wait for the GitHub Pages deployment to succeed in the repository's Actions tab.
-8. Open the live presentation and check slide navigation, route filters, CSV export and the workbook download link.
+## Update the repository
 
-The workbook is larger than the browser upload limit. Use GitHub Desktop for this update.
+1. Open GitHub Desktop and select `3PLs_Performance_Analysis`.
+2. Select **Repository → Show in Explorer** to open the local repository folder.
+3. Copy the updated files into this folder and replace files with matching names. Keep `index.html`, `README.md` and `3pl_performance_analysis.xlsx` at the repository root.
+4. The current README and presentation do not require an `images` folder. Remove any unused preview images.
+5. Review the changes in GitHub Desktop and enter a descriptive commit summary.
+6. Click **Commit to main**.
+7. If **Pull origin** appears, pull the remote changes and resolve any conflicts before continuing.
+8. Click **Push origin**.
+9. Open the repository's **Actions** tab and wait for the latest Pages deployment to complete successfully.
+10. Open the live presentation and check navigation, route filters, CSV export and the workbook download link.
 
-## Existing Pages configuration
+Use GitHub Desktop to upload the workbook because it exceeds the browser upload limit.
 
-Use **Settings → Pages → Deploy from a branch → main → /(root)** if the repository is not already configured this way.
+## GitHub Pages configuration
 
-The public presentation address is:
+In the repository, open **Settings → Pages** and use:
 
-[Open the presentation](https://chithienchungiscoming.github.io/3PLs_Performance_Analysis/)
+- **Source:** Deploy from a branch
+- **Branch:** main
+- **Folder:** /(root)
 
-The HTML workbook link uses `3pl_performance_analysis.xlsx`. Keep this filename alongside `index.html`.
+Keep `.nojekyll` at the repository root.
+
+[Open the live presentation](https://chithienchungiscoming.github.io/3PLs_Performance_Analysis/)
+
+If the previous version still appears after a successful deployment, refresh the page with **Ctrl + F5**.
+
+## File dependencies
+
+The presentation's download link points to `3pl_performance_analysis.xlsx`. Keep this filename alongside `index.html`.
+
+The presentation contains an embedded snapshot of the analysis. Updating the workbook does not automatically update the presentation. Regenerate the HTML and revise the README findings when the results change.
 
 ## Offline use
 
-Open `index.html` in a browser. Charts and navigation work without an internet connection. Keep the workbook in the same folder for the download link to work locally.
+Download `index.html` and open it in a browser. Charts, slide navigation and filters work without an internet connection.
+
+Keep `3pl_performance_analysis.xlsx` in the same folder for the workbook link to work locally.
