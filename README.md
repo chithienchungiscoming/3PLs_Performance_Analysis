@@ -1,126 +1,146 @@
-# 3PL Performance Analysis in Excel
+# 3PL Performance Analysis
 
-An Excel portfolio project comparing five third-party logistics providers across delivery routes in Vietnam. The analysis brings together delivery speed, estimated shipping fees and service-level agreement (SLA) performance to identify where further operational review would be useful.
+An Excel portfolio project examining 95,999 shipments across five third-party logistics providers and six route categories. The analysis compares delivery speed, SLA compliance and estimated fees, then examines weight mix, service commitments and directional lanes to explain the differences.
 
-**Scope:** 95,999 shipment records · 5 carriers · 6 route categories  
-**Tools:** Microsoft Excel, lookup and conditional aggregation formulas, native charts  
-**Context:** Educational project developed from the FSCA course exercise; not a commercial consulting engagement.
+**[Open the interactive presentation](https://chithienchungiscoming.github.io/3PLs_Performance_Analysis/)**
 
-[Download the Excel workbook](3pl_performance_analysis.xlsx)
+**[Download the Excel workbook](3pl_performance_analysis.xlsx)**
+
+The presentation includes route and metric selectors, carrier assessments, CSV export, speaker notes, fullscreen and light/dark modes. Use the arrow keys or the Previous and Next buttons to navigate. It also works offline when downloaded.
+
+**Tools:** Microsoft Excel, XLOOKUP, INDEX/MATCH, IFS, Excel Tables, native PivotTables, charts, HTML, CSS and JavaScript.
+
+**Context:** Educational analysis based on the FSCA E13 course exercise. The observation window covers August–September 2020.
 
 ## Business questions
 
-- How do delivery speed and estimated shipping fee vary by carrier within the same route?
-- Which carrier–route combinations have the highest late-delivery rates?
-- How consistently do carriers meet scheduled pickup dates?
-- Where is there insufficient shipment coverage to compare providers?
+- Which carriers deliver quickly and meet their service commitments within each route?
+- How much do weight mix and Urban/Rural composition explain the observed differences?
+- Which directional lanes support a targeted allocation trial?
+- What data-quality and sample-coverage limitations affect the conclusions?
 
 ## Workbook previews
 
-These images are rendered directly from the saved workbook content. They are static previews; the Excel workbook contains the formulas and editable chart.
+The images below are exported from the revised Excel workbook.
 
-### Delivery speed and estimated fee
+![Performance overview and delivery on-time chart](images/overview.png)
 
-The comparison covers the three routes specified in the exercise: **Intra city**, **Cross region** and **Special same region**.
+![Pickup, delivery and return SLA rates with eligible counts](images/service-performance.png)
 
-![Average delivery leadtime and estimated shipping fee by carrier and route](images/carrier-comparison.png)
+## Findings and implications
 
-### Late delivery by route
+1. **Estimated fees reflect weight mix under a shared tariff.** The fee calculation depends on route and weight band. Within a route, applying the same weight distribution produces the same estimated fee for every carrier. Carrier-specific quotes, surcharges and return costs are required for a procurement comparison.
 
-The late-delivery analysis covers all six route categories. Missing carrier–route results remain blank rather than being presented as 0%.
+2. **D's Intra city speed and compliance rankings differ because its service commitments are tighter.** Its average delivery leadtime is about 21.8 hours, while 99.5% of its Intra city shipments are Urban–Urban. Mean SLA is about 24.2 hours, compared with 42.9 hours for B. The presentation compares segment-specific and service-mix-standardized late rates.
 
-![Late delivery percentages and clustered column chart for five logistics providers](images/late-delivery-by-route.png)
+3. **D's Special same region result is concentrated on HCM → HN.** This direction accounts for 709 of 712 shipments. Only three shipments travel in reverse. The observed performance supports a limited trial on the represented lane, followed by monitoring of delivery success, SLA compliance and returns.
 
-### Pickup performance
+4. **A's Cross region speed should be evaluated alongside failed deliveries.** Its valid successful deliveries average about 53.0 hours, but approximately 5.6% of all its Cross region shipments failed delivery. Successful-delivery leadtime alone omits this part of the customer experience.
 
-![Pickup on-time percentage by logistics provider](images/pickup-performance.png)
+5. **E's Special same region performance merits investigation.** Of 93 eligible deliveries, 58 are late, giving a late rate of 62.4%. Average delivery leadtime is about 92.3 hours. Matched-lane comparisons and event-level scans are needed to locate operational delays.
 
-## Key findings
+These findings support focused tests and further investigation. The dataset does not establish operational causality or verified financial savings.
 
-1. **Carrier D leads the observed Intra city speed and average-fee comparison.** Its average delivery leadtime is **21.83 hours**, and its average estimated fee is **1,760.85**, the lowest values among the five carriers on this route. However, its late-delivery rate is **26.39%**, compared with **11.73%** for Carrier B. Faster average delivery does not necessarily imply better SLA compliance; the underlying shipment and SLA mix matters.
+## Calculation logic
 
-2. **Carrier A is the fastest provider in the Cross region comparison.** It averages **52.98 hours**, versus **84.95 hours** for Carrier E. Carrier C has the lowest average estimated fee on this route, at **1,869.97**. These results describe different shipment groups, not a controlled price comparison for identical parcels.
+### Location, route and estimated fee
 
-3. **Carrier E's Special same region performance warrants investigation.** Its average delivery leadtime is **92.34 hours**, and **62.37%** of evaluated deliveries are late. This is a priority for further review of shipment characteristics, destination coverage and operational delays; the analysis does not establish a cause.
+State and district are combined into a readable lookup key for both endpoints. The lookup retrieves area and Urban/Rural classification from their respective reference columns. The area-pair matrix determines the route. The tariff uses four weight bands: ≤3 kg, >3–6 kg, >6–15 kg and >15 kg.
 
-4. **Carrier D has limited route coverage in this dataset.** It has orders only in Intra city and Special same region. Blank results on the other four routes indicate absent observations, not perfect performance or proof that the carrier does not offer those services.
+The English labels **Intra region (provincial)** and **Cross region (provincial)** correspond to the source categories ending in *tỉnh*. Original place names remain in Vietnamese for traceability.
 
-5. **Carrier D has the highest reported pickup on-time rate, at 94.70%.** This is an overall carrier comparison and does not adjust for differences in route or shipment mix.
+### SLA and elapsed time
 
-## Methodology
+Delivery SLA follows the seller-state → buyer-state direction. The Urban–Urban column applies only when both endpoints are Urban. Return SLA assumes the reverse state pair, following the course reference.
 
-### 1. Classify shipments and estimate fees
+Elapsed time is `(completion − start) × 24`, expressed in hours. Timestamp validity is checked before assigning an on-time or late label. Pickup compares calendar dates with the scheduled pickup date.
 
-- Map seller and buyer states to areas using `XLOOKUP`.
-- Match both state and city to classify locations as urban or rural.
-- Use `INDEX` and `MATCH` to identify the route from the seller and buyer areas.
-- Select an estimated fee from the route-and-weight tariff table using weight bands of **≤3 kg**, **>3–6 kg**, **>6–15 kg** and **>15 kg**.
+### Aggregation
 
-### 2. Calculate SLA and actual leadtime
+Q3 and Q4 use native Excel PivotTables sourced from `ShipmentTable`. Rates use counts within the relevant eligible population. Chart tables retrieve PivotTable results with `GETPIVOTDATA`.
 
-Delivery SLA is retrieved using seller state, buyer state and the urban/rural classification of both endpoints. Return SLA uses the reverse direction in the same reference table; this is an analytical assumption, not a separately documented return-service policy.
+| Metric | Population and calculation |
+|---|---|
+| Pickup on-time rate | Ontime ÷ (Ontime + Late), for evaluated pickup shipments |
+| Delivery on-time rate | Ontime ÷ (Ontime + Late), for valid successful deliveries with SLA |
+| Return on-time rate | Ontime ÷ (Ontime + Late), for completed returns with valid timestamps and SLA |
+| Late delivery rate | Late ÷ (Ontime + Late), within the selected carrier–route group |
+| Average delivery leadtime | Mean numeric delivery leadtime among successful deliveries |
+| Average estimated fee | Mean estimated fee across successful and failed deliveries |
+| Average overdue hours | Mean of delivery leadtime minus SLA among valid late deliveries |
 
-Excel date-time differences are multiplied by **24** to express elapsed time in hours. A recorded return-completion timestamp is used as evidence of a completed return; the source has no separate return-success status field.
+Grand totals use shipment-level counts or values. They are not unweighted averages of carrier percentages. Missing combinations remain unavailable, distinct from a genuine 0% rate.
 
-### 3. Evaluate timeliness and aggregate results
+## Data quality and reconciliation
 
-Pickup is evaluated against the scheduled **date**, ignoring the time of day. Delivery and return leadtimes are compared with their respective SLAs. `COUNTIFS` produces status-based rates, while `AVERAGEIFS` calculates carrier–route averages.
+- **11 delivered orders have conflicting event timestamps.** Their leadtime is marked `need_to_recheck`, and delivery status is `Review`. The primary delivery KPI excludes them, leaving **95,103 eligible deliveries**.
+- The primary overall delivery on-time rate is **84.7734%**. Counting the 11 records as Late, as in the reference answer, gives **84.7635%** on **95,114 delivered records**. The carrier ranking is unchanged.
+- **One return SLA is resolved after Unicode normalization of Hậu Giang.** The applicable reverse-direction SLA is 96 hours. This order has no return, so the return KPI is unaffected.
+- The dataset contains **885 completed returns**, all associated with carriers A and D. Other carriers have no return sample in this extract.
 
-| Metric | Calculation | Included observations |
-|---|---|---|
-| Average delivery leadtime | Mean of `(delivery completion − pickup completion) × 24` | Successfully delivered orders with a numeric delivery leadtime |
-| Average estimated shipping fee | Sum of estimated fees ÷ number of orders with a numeric estimated fee | Both successful and failed deliveries in the selected carrier–route group |
-| Pickup on-time rate | On-time pickups ÷ (on-time + late pickups) | Evaluated pickup shipments; dropoff shipments are excluded |
-| Late delivery rate | Late deliveries ÷ (on-time + late deliveries) | Deliveries with an on-time or late label; blank labels are excluded |
-| Return leadtime | `(return completion − return initiation) × 24` | Orders with both timestamps stored as numeric date-time values |
-
-The average leadtime and average fee therefore do **not necessarily share the same denominator**. Late-delivery rate is not delivery-failure rate. Aggregate rates must be calculated from shipment counts, not by taking an unweighted average of carrier percentages.
+The calculation checks cover 95,999 shipment records, weight-band boundaries, missing timestamps, Review classification and native PivotTable refresh after an input change.
 
 ## Assumptions and limitations
 
-- Estimated fees use a **common route-and-weight tariff**. Average fee differences reflect shipment weight mix and do not establish carrier-specific pricing advantages.
-- The fee unit/currency is not explicitly identified in the supplied tariff table, so no currency symbol is assigned here. These values are not confirmed paid costs and do not establish the cost of return shipping.
-- Delivery-speed and delivery-SLA results exclude failed deliveries. They do not describe overall delivery success or the complete customer experience.
-- The source route labels are retained, including `Intra region tỉnh` and `Cross region tỉnh`; these categories are not combined with their similarly named counterparts.
-- Comparisons are descriptive and are not adjusted for all differences in shipment mix, geography or sample size. No financial savings or operational improvements have been validated.
-- This project is based on course-provided data. The original data and course materials remain subject to their provider's terms; no third-party redistribution license is asserted by this repository.
+- The shared tariff has no stated currency. Fees are reported in exercise tariff units. Separate return and redelivery charges are not modeled.
+- The short extraction window is concentrated near the final observation dates. Completion-window selection may affect both absolute rates and carrier rankings. Pickup cohorts with sufficient follow-up should be used for validation.
+- Urban/Rural standardization addresses one aspect of composition. State pairs, weight and pickup timing can still differ.
+- Explanations involving sorting capacity, congestion or departure cutoffs require scan-level and operational-load evidence.
+- D has no observations in four route categories. Its actual commercial coverage cannot be inferred from those gaps.
 
 ## Workbook guide
 
 | Sheet | Purpose |
 |---|---|
-| **Performance Overview** | Carrier–route comparisons, late-delivery table and chart, and written carrier assessments |
-| **Pickup Performance** | Carrier-level pickup on-time summary |
-| **Routing & Tariffs** | Location classification, route definitions and estimated shipping tariffs |
-| **SLA Reference** | State-pair SLA lookup table and urban/rural rules |
-| **Shipment Data** | Shipment records, derived classifications, leadtimes and timeliness flags |
+| Overview | Headline results, interpretation and supporting volume counts |
+| SLA Performance | Pickup, delivery and return rate/count PivotTables |
+| Route Performance | Q4a averages, Q4b late rates and the route comparison chart |
+| Drivers | Service-class mix, weight mix and directional-lane PivotTables |
+| Method & Review | Definitions, assumptions, review queue and carrier assessments |
+| Routing & Tariffs | Location keys, area matrix and weight-band tariffs |
+| SLA Reference | Directional state-pair SLA values and lookup keys |
+| Shipment Data | Input records, readable multiline formulas and analytical fields |
 
-Delivery and return calculations are available at shipment level. The dedicated carrier-level summary sheet presents pickup performance; it is not a complete pickup/delivery/return scorecard.
+## How to use and update
 
-## How to use
+1. Open the workbook in Excel with XLOOKUP and IFS support.
+2. Start with Overview, then inspect the PivotTables and supporting calculations.
+3. Add or edit records inside `ShipmentTable`. Confirm that calculated columns fill down.
+4. Use **Calculate Now**, then **Refresh All** to update the PivotTables and linked charts.
+5. Regenerate the HTML snapshot, preview images and README findings when results change.
 
-1. Download [3pl_performance_analysis.xlsx](3pl_performance_analysis.xlsx) and open it in Excel with support for `XLOOKUP` and `IFS`.
-2. Start with **Performance Overview**, then use the reference and shipment sheets to trace the calculations.
-3. Review formulas in the formula bar; many are formatted across multiple lines for readability.
-4. Before extending the dataset, update the bounded source ranges. Current aggregation formulas target shipment rows **2–96000** and do not automatically include newly appended rows.
-5. Regenerate the preview images after changing workbook results; the README images do not update automatically.
+The HTML contains aggregate data embedded at export time. It has no live connection to the workbook.
+
+### Presentation controls
+
+| Action | Control |
+|---|---|
+| Next / previous slide | Right / left arrow, Page Down / Page Up, or navigation buttons |
+| First / last slide | Home / End |
+| Contents | M |
+| Speaker notes | N |
+| Fullscreen | F |
+| Light / dark theme | T |
+| Close contents and notes | Escape |
 
 ## Repository structure
 
 ```text
-3pl-performance-analysis/
+3PLs_Performance_Analysis/
 ├── README.md
+├── index.html
+├── .nojekyll
 ├── 3pl_performance_analysis.xlsx
+├── DEPLOY_GITHUB_PAGES_VI.md
 └── images/
-    ├── carrier-comparison.png
-    ├── late-delivery-by-route.png
-    └── pickup-performance.png
+    ├── overview.png
+    └── service-performance.png
 ```
 
-## Skills demonstrated
+The deployment guide retains its existing filename for compatibility. Its content is in English.
 
-- Translating operational rules into readable spreadsheet formulas.
-- Multi-condition lookups and conditional aggregation.
-- Defining metric populations and denominators explicitly.
-- Comparing logistics performance within routes.
-- Communicating findings through charts and evidence-based commentary.
+## Sources and attribution
+
+Shipment inputs and reference tables originate from the FSCA E13 exercise. `e13_answer.xlsx` was used to validate the calculations, and `e13_presentation.html` informed the analytical questions and presentation approach. The portfolio includes recalculated metrics, explicit exception handling and additional composition checks.
+
+Course data and materials remain subject to their provider's terms. This repository does not assert a redistribution license over third-party course materials.
